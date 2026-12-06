@@ -1,107 +1,87 @@
 # tools_css_sprite_combine
 
-将多张序列帧图片横向拼接为 CSS 精灵图（Sprite Sheet），并生成对应的帧动画组件代码。内置 **Vue 3** 与 **微信小程序（MPX）** 两套动画组件，可在浏览器中实时预览动画效果。
+[简体中文](README.zh-CN.md)
 
-## 功能特性
+Combine a sequence of images into a single horizontal CSS sprite sheet. Preview the frame animation in your browser and copy ready-to-use component code for Vue 3 or WeChat Mini Programs (MPX).
 
-- **精灵图拼接**：拖拽或选择多张图片，按文件名自然排序（A→Z，支持数字排序），横向拼接为一张 PNG
-- **实时预览**：拼接完成后自动在页面内预览 CSS `steps()` 帧动画
-- **代码生成**：一键复制 Vue / MPX 组件调用代码
-- **两种导出方式**：
-  - **Canvas 导出**：常规方式，适合常规尺寸
-  - **无画布流式导出**：逐行读取像素并流式压缩 PNG，避免超大画布内存限制（需浏览器支持 `CompressionStream`）
+## Features
 
-## 项目结构
+- **Sprite sheet assembly** — Drag and drop images or select them from your device. The tool sorts filenames in natural order, so `frame_2.png` comes before `frame_10.png`.
+- **Live preview** — Play the resulting animation in the browser using CSS `steps()`.
+- **Code generation** — Copy a Vue or MPX snippet with the current animation settings.
+- **PNG export** — Use the standard canvas export for typical image sizes. For very wide sprite sheets, the streaming export reads pixels row by row and uses `CompressionStream` to encode the PNG without allocating a full-size canvas.
 
-```
-tools_css_sprite_combine/
-├── index.html                # 主工具（单文件，零构建，GitHub Pages 默认入口）
-├── css_sprite_combine.html   # 兼容旧链接，自动跳转到首页
-└── v-anim-frame-2/
-    ├── v-anim-frame.vue      # Vue 3 帧动画组件
-    ├── v-anim-frame-3.mpx    # MPX 小程序组件（推荐）
-    ├── v-anim-frame-2.mpx    # MPX 旧版组件
-    ├── v-anim-frame-2.js     # 旧版组件逻辑
-    ├── v-anim-frame-3 修复版.mpx
-    ├── vmin.wxs              # 小程序单位换算辅助
-    └── readme.md             # 组件简要说明
-```
+## Quick start
 
-## 快速开始
+### 1. Start a local server
 
-### 1. 启动本地服务
-
-工具页面会通过 `fetch` 加载 Vue 单文件组件，**不能直接双击打开 HTML 文件**，需通过 HTTP 服务访问：
+Serve the repository over HTTP rather than opening `index.html` directly, so the browser can fetch the Vue single-file component. From the repository root, run either command:
 
 ```bash
-# 任选其一
 npx serve .
+# or
 python3 -m http.server 8080
 ```
 
-浏览器访问 `http://localhost:8080/`（或 `http://localhost:8080/index.html`，端口以实际为准）。
+Open the local URL printed by the server. The Python command above uses `http://localhost:8080/`.
 
-### 2. 制作精灵图
+### 2. Create a sprite sheet
 
-1. 准备序列帧图片，**所有帧宽高必须一致**
-2. 建议文件名带序号，如 `frame_01.png`、`frame_02.png`（工具按文件名自动排序）
-3. 拖拽或点击上传图片
-4. 预览无误后点击 **下载 PNG**，得到横向排列的精灵图
+1. Prepare your frame images. Every frame must have the same width and height.
+2. Use numbered filenames such as `frame_01.png` and `frame_02.png` to control playback order.
+3. Drag the images onto the page or select them with the file picker.
+4. Check the preview and click **Download PNG (下载 PNG)**.
 
-### 3. 部署图片
+### 3. Host the sprite sheet
 
-将导出的 `sprite.png` 上传到 CDN 或云存储（如微信云开发），获取 **HTTPS 外链地址**。小程序中不能使用 Blob URL。
+Upload the exported PNG to a CDN or cloud storage and copy its HTTPS URL. WeChat Mini Programs require an HTTPS URL and do not support local paths or Blob URLs.
 
-### 4. 接入动画组件
+### 4. Copy the animation code
 
-在工具页面的「帧动画预览」区域调整参数，点击 **复制 Vue 代码** 或 **复制 MPX 代码**，粘贴到项目中并填入真实的 `url`。
+Adjust the settings in **Frame animation preview (帧动画预览)**. Click **Copy Vue code (复制 Vue 代码)** or **Copy MPX code (复制 MPX 代码)**, paste the snippet into your project, and set `url` to your hosted sprite sheet URL.
 
-## 工具页面说明
+## Tool interface
 
-| 区域 | 说明 |
-|------|------|
-| 上传图片 | 支持拖拽 / 点击选择，仅接受 `image/*` |
-| 已选择文件 | 按文件名排序后的列表 |
-| 预览与导出 | Canvas 预览、下载 PNG、流式导出、清空 |
-| 帧动画预览 | Vue 3 实时预览 + 参数配置 + 代码复制 |
+| Section | What you can do |
+| --- | --- |
+| Upload images | Drag and drop images or open the file picker. The tool accepts `image/*`. |
+| Selected files | Check the filename order before exporting. |
+| Preview and export | Preview the sprite sheet, download a PNG, use streaming export, or clear the selection. |
+| Frame animation preview | Play the Vue 3 preview, change animation settings, and copy the component code. |
 
-**约束：**
+Images with mismatched dimensions are rejected. Frames are arranged left to right with no gaps.
 
-- 所有图片尺寸必须相同，否则拒绝拼接
-- 帧之间无间距，从左到右横向排列（与 CSS Sprite 标准用法一致）
-- 流式导出需 Chrome 80+、Edge 80+ 等支持 `CompressionStream` 的浏览器
+## Animation component API
 
-## 动画组件 API
-
-基于 CSS `background-position` + `animation-timing-function: steps()` 实现逐帧播放，无需 JavaScript 逐帧切换。
+The components use CSS `background-position` and `steps()` to display successive frames.
 
 ### Props
 
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `url` | `String` | `''` | 精灵图外链地址（必填） |
-| `width` | `Number` / `String` | `0` | 单帧宽度 |
-| `height` | `Number` / `String` | `0` | 单帧高度 |
-| `count` | `Number` / `String` | `0` | 总帧数 |
-| `duration` | `Number` / `String` | `0` | 每帧播放时长（秒） |
-| `loop` | `String` / `Number` | `'infinite'` | 循环次数，`infinite` 或具体数字 |
-| `reverse` | `Boolean` | `false` | 是否倒序播放 |
-| `pause` | `Boolean` | `false` | 是否暂停动画 |
-| `unit` | `String` | Vue: `'px'` / MPX: `'rpx'` | 尺寸单位：`px`、`vmin`、`rpx`（MPX）、`vw`（Vue 预览） |
-| `pointerEvents` | `String` | `'auto'` | CSS `pointer-events` |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `url` | `String` | `''` | Sprite sheet URL. Required. |
+| `width` | `Number` or `String` | `0` | Width of a single frame. |
+| `height` | `Number` or `String` | `0` | Height of a single frame. |
+| `count` | `Number` or `String` | `0` | Total number of frames. |
+| `duration` | `Number` or `String` | `0` | Duration of one animation cycle in seconds. |
+| `loop` | `String` or `Number` | `'infinite'` | Number of cycles, or `'infinite'` for continuous playback. |
+| `reverse` | `Boolean` | `false` | Play frames in reverse order. |
+| `pause` | `Boolean` | `false` | Pause playback. |
+| `unit` | `String` | Vue: `'px'`, MPX: `'rpx'` | Frame size unit. Both components support `px`, `vmin`, and `rpx`. Vue approximates `rpx` using `vmin`. |
+| `pointerEvents` | `String` | `'auto'` | CSS `pointer-events` value. |
 
 ### Events
 
-| 事件 | 说明 | 回调参数 |
-|------|------|----------|
-| `animend` | 动画播放结束 | `{ data: number }` |
-| `animiteration` | 每完成一轮循环 | `{ data: number }` 当前轮次 |
+| Event | When it fires | Payload |
+| --- | --- | --- |
+| `animend` | Playback finishes. | `{ data: number }` |
+| `animiteration` | An animation cycle completes and playback continues. | `{ data: number }` with the completed cycle count. |
 
-> MPX 组件事件绑定写法：`bind:animend`、`bind:animiteration`
+In MPX templates, bind these events with `bind:animend` and `bind:animiteration`.
 
-## Vue 3 接入
+## Vue 3 integration
 
-将 `v-anim-frame-2/v-anim-frame.vue` 复制到项目中，注册为组件后使用：
+Copy [v-anim-frame.vue](v-anim-frame-2/v-anim-frame.vue) into your project and import it in the component where you want to play the animation.
 
 ```vue
 <template>
@@ -110,7 +90,7 @@ python3 -m http.server 8080
     :width="100"
     :height="100"
     :count="10"
-    :duration="0.1"
+    :duration="1"
     loop="infinite"
     :reverse="false"
     :pause="false"
@@ -124,89 +104,92 @@ python3 -m http.server 8080
 <script setup>
 import AnimFrame from '@/components/v-anim-frame.vue'
 
-function onAnimEnd(e) {
-  console.log('动画结束', e)
+function onAnimEnd(event) {
+  console.log('Animation ended', event)
 }
 
-function onAnimIteration(e) {
-  console.log('完成一轮', e.data)
+function onAnimIteration(event) {
+  console.log('Cycle completed', event.data)
 }
 </script>
 ```
 
-## 微信小程序（MPX）接入
+## WeChat Mini Program (MPX) integration
 
-推荐使用 `v-anim-frame-3.mpx`（较 v2 修复了倒序播放、动画重启等问题）。
+Use [v-anim-frame-3.mpx](v-anim-frame-2/v-anim-frame-3.mpx), which fixes reverse playback and animation restart issues from v2.
 
-1. 将 `v-anim-frame-3.mpx` 和 `vmin.wxs` 复制到小程序组件目录
-2. 在页面 JSON 中注册：
+1. Copy `v-anim-frame-3.mpx` and [vmin.wxs](v-anim-frame-2/vmin.wxs) into your Mini Program's component directory.
+2. Register the component in your page configuration.
 
-```json
-{
-  "usingComponents": {
-    "v-anim-frame-3": "/components/v-anim-frame-3/v-anim-frame-3"
-  }
-}
+   ```json
+   {
+     "usingComponents": {
+       "v-anim-frame-3": "/components/v-anim-frame-3/v-anim-frame-3"
+     }
+   }
+   ```
+
+3. Add the component to your template.
+
+   ```html
+   <v-anim-frame-3
+     url="https://example.com/sprite.png"
+     width="100"
+     height="100"
+     count="10"
+     duration="1"
+     loop="infinite"
+     reverse="{{false}}"
+     pause="{{false}}"
+     unit="rpx"
+     pointerEvents="auto"
+     bind:animiteration="onAnimIteration"
+     bind:animend="onAnimEnd"
+   />
+   ```
+
+Use an HTTPS image URL in your Mini Program (local paths and Blob URLs are not supported), and prefer `rpx` for frame dimensions to reduce jitter across devices.
+
+## How it works
+
+```text
+┌─────────┬─────────┬─────────┬─────────┐
+│ Frame 1 │ Frame 2 │ Frame 3 │ Frame 4 │
+└─────────┴─────────┴─────────┴─────────┘
 ```
 
-3. 在模板中使用：
+The component displays a viewport the size of one frame. During forward playback, `background-position-x` moves from `0` to `-(width × (count - 1))`. For a sprite sheet with multiple frames, `steps(count - 1)` snaps the movement to whole frames.
 
-```html
-<v-anim-frame-3
-  url="https://example.com/sprite.png"
-  width="100"
-  height="100"
-  count="10"
-  duration="0.1"
-  loop="infinite"
-  reverse="{{false}}"
-  pause="{{false}}"
-  unit="rpx"
-  pointerEvents="auto"
-  bind:animiteration="onAnimIteration"
-  bind:animend="onAnimEnd"
-/>
+## Browser compatibility
+
+| Feature | Requirement |
+| --- | --- |
+| Upload, canvas preview, and download | A modern browser. |
+| Vue 3 preview | Network access to load Vue and `vue3-sfc-loader` from a CDN. |
+| PNG streaming export | A browser with `CompressionStream` support, such as Chrome 80+, Edge 80+, or Safari 16.4+. |
+
+## Troubleshooting
+
+- **The preview fails when I open the HTML file directly.** Start a local HTTP server so the browser isn't blocked by CORS when fetching the `.vue` component.
+- **The tool rejects my images.** Crop or resize all frames to the same dimensions, then upload them again.
+- **The animation is too fast or too slow.** Adjust `duration`, which controls the length of one cycle. For example, set `duration` to `1` for 10 frames at roughly 0.1 seconds per frame.
+- **The animation jitters in a Mini Program.** Try `unit="rpx"` and use sprite frames with integer pixel dimensions.
+
+## Project structure
+
+```text
+tools_css_sprite_combine/
+├── index.html                # Main tool (single-file, zero-build, GitHub Pages entry point)
+├── css_sprite_combine.html   # Redirect for older links
+└── v-anim-frame-2/
+    ├── v-anim-frame.vue      # Vue 3 animation component
+    ├── v-anim-frame-3.mpx    # Recommended MPX animation component
+    ├── v-anim-frame-2.mpx    # Legacy MPX component
+    ├── v-anim-frame-2.js     # Legacy component logic
+    ├── v-anim-frame-3 修复版.mpx
+    ├── vmin.wxs              # Mini Program unit conversion helper
+    └── readme.md             # Component notes
 ```
-
-**小程序注意事项：**
-
-- `url` 必须是网络 HTTPS 地址，不支持本地路径或 Blob URL
-- 建议使用 `rpx` 单位，减少不同机型上的抖动
-- 精灵图帧间距为 0，从左到右排列
-
-## 原理简述
-
-```
-┌──────┬──────┬──────┬──────┐
-│帧 1  │帧 2  │帧 3  │帧 4  │  ← 横向拼接的精灵图
-└──────┴──────┴──────┴──────┘
-
-组件只显示 width × height 的视口，
-通过 background-position-x 从 0 移动到 -(width × (count-1))，
-配合 steps(count-1) 实现逐帧切换。
-```
-
-## 浏览器兼容性
-
-| 功能 | 要求 |
-|------|------|
-| 基础上传 / Canvas 预览 / 下载 | 现代浏览器均可 |
-| Vue 3 预览 | 需网络加载 CDN（Vue、vue3-sfc-loader） |
-| 无画布流式导出 | 需 `CompressionStream`（Chrome 80+、Edge 80+、Safari 16.4+） |
-
-## 常见问题
-
-**Q: 直接打开 HTML 文件，预览区域报错？**  
-A: 请通过本地 HTTP 服务访问，否则 `fetch` 加载 `.vue` 文件会被浏览器 CORS 策略拦截。
-
-**Q: 图片尺寸不一致怎么办？**  
-A: 请先用图像工具统一裁剪/缩放，工具会校验并拒绝不同尺寸的混合上传。
-
-**Q: 动画播放过快或过慢？**  
-A: 调整 `duration`（单帧时长，单位秒）。总时长 ≈ `duration × count`。
-
-**Q: 小程序里动画有轻微抖动？**  
-A: 优先使用 `unit="rpx"`，并确保精灵图单帧尺寸为整数像素。
 
 ## License
 
