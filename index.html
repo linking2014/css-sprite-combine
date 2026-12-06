@@ -6,23 +6,29 @@
   <title>CSS Sprite 拼接工具</title>
   <style>
     :root {
-      --bg: #ffffff;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --border: #e2e8f0;
       --accent: #3b82f6;
       --accent-600: #2563eb;
+      --accent-soft: #eff6ff;
       --surface: #f8fafc;
-      --shadow: 0 1px 2px rgba(2, 6, 23, 0.05), 0 8px 24px rgba(2, 6, 23, 0.08);
-      --radius: 12px;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #16a34a;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html, body { min-height: 100%; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -30,109 +36,212 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
-      backdrop-filter: saturate(180%) blur(6px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      /* max-width: 960px; */
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .logo {
-      width: 28px; height: 28px;
-      border-radius: 6px;
-      background: radial-gradient(120% 120% at 0% 0%, #60a5fa 0%, #a78bfa 55%, #f472b6 100%);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+    .lang-switch {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
     }
-    .title { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
-    .subtitle { color: var(--muted); font-size: 13px; }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(2, 6, 23, 0.08);
+    }
+    .logo {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: radial-gradient(120% 120% at 0% 0%, #60a5fa 0%, #818cf8 55%, #f472b6 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6), 0 2px 6px rgba(59, 130, 246, 0.25);
+    }
+    .title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
 
     .container {
-      /* max-width: 960px; */
-      margin: 24px auto 48px; 
+      max-width: 1120px;
+      margin: 24px auto 48px;
       padding: 0 20px;
-      /* display: grid; */
-      /* grid-template-columns: 1fr; */
-      /* gap: 16px; */
     }
 
     .card {
       margin-bottom: 20px;
       width: 100%;
-      background: var(--surface);
+      background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
-    .card .section { padding: 16px; }
+    .card .section { padding: 20px; }
     .section + .section { border-top: 1px solid var(--border); }
-    .section h2 { margin: 0 0 10px; font-size: 15px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+    .section h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--text); }
+    .section-head h2 { margin: 0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
     .muted { color: var(--muted); font-size: 13px; }
 
     .dropzone {
       display: grid;
       place-items: center;
-      padding: 24px;
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      background: #fff;
-      transition: border-color 120ms ease, background-color 120ms ease;
+      padding: 32px 20px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
       text-align: center;
       cursor: pointer;
     }
+    .dropzone:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
     .dropzone.dragover {
       border-color: var(--accent);
-      background: #f0f7ff;
+      background: #dbeafe;
+      transform: scale(1.005);
     }
     .dropzone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .dropzone p { margin: 8px 0 0; }
-    .drop-actions { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 8px; }
+    .dropzone-icon {
+      width: 36px;
+      height: 36px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.6;
+      margin-bottom: 8px;
+    }
+    .dropzone strong { display: block; font-size: 14px; color: var(--text); }
+    .dropzone p { margin: 6px 0 0; }
 
     .btn {
       appearance: none;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 8px 12px;
-      font-size: 14px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
       border-radius: 8px;
       cursor: pointer;
-      transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease, color 120ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease, color 120ms ease;
     }
-    .btn:hover { border-color: #cbd5e1; box-shadow: 0 1px 0 rgba(2,6,23,0.05); }
-    .btn:active { transform: translateY(0.5px); }
+    .btn:hover:not(:disabled) { border-color: #cbd5e1; background: var(--surface); }
+    .btn:active:not(:disabled) { transform: translateY(0.5px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
-    .btn.primary:hover { background: var(--accent-600); }
-    .btn.ghost { background: transparent; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.primary:hover:not(:disabled) { background: var(--accent-600); border-color: transparent; }
+    .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn.ghost:hover:not(:disabled) { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn.copied { border-color: #86efac; background: #f0fdf4; color: var(--success); }
+    .btn.sm { padding: 4px 10px; font-size: 12px; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
     .filelist {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px 12px;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
       list-style: none;
       padding: 0;
       margin: 0;
-      max-height: 180px;
+      max-height: 184px;
       overflow: auto;
     }
-    .fileitem { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fileitem strong { color: var(--text); margin-right: 6px; }
+    .fileitem {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fileitem strong { color: var(--text); margin-right: 6px; font-variant-numeric: tabular-nums; }
+    .file-empty {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 0;
+    }
 
-    .canvas-wrap { overflow: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .canvas-wrap {
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
     .canvas {
-      /* max-width: 100%; */
       display: block;
-      background: repeating-linear-gradient(45deg, #fafafa, #fafafa 10px, #f5f5f5 10px, #f5f5f5 20px);
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #ffffff;
       border-radius: 6px;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .meta { font-size: 13px; color: var(--muted); }
-    .error { color: #dc2626; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .error {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
 
     /* Vue3 预览与配置布局（组件样式在 SFC 内部） */
     [v-cloak] { display: none; }
@@ -142,17 +251,125 @@
       gap: 16px;
       align-items: stretch;
     }
-    .preview-box { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 12px; width: 100%; display: flex; flex-direction: column; }
-    .preview-box > v-anim-frame { display: block; }
-    .preview-box > .empty { }
-    .cfg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 14px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bg-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .bg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .bg-btn:hover { color: var(--text); }
+    .bg-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(2, 6, 23, 0.08);
+    }
+    .preview-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: auto;
+    }
+    .preview-stage.bg-checker {
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #ffffff;
+    }
+    .preview-stage.bg-light { background: #ffffff; }
+    .preview-stage.bg-dark { background: #0f172a; border-color: #1e293b; }
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px 16px;
+    }
     .cfg-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .cfg-grid label { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; white-space: nowrap; min-width: 92px; }
-    .cfg-grid input, .cfg-grid select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 14px; width: 100%; min-width: 0; }
+    .cfg-grid label { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; white-space: nowrap; min-width: 96px; }
+    .cfg-grid input, .cfg-grid select {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      width: 100%;
+      min-width: 0;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .cfg-grid input:focus, .cfg-grid select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+    }
 
     /* 空态样式 */
-    .empty { display: grid; place-items: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; padding: 20px; background: #fafafa; text-align: center; }
-    .empty svg { width: 36px; height: 36px; stroke: #94a3b8; fill: none; stroke-width: 1.5; }
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 28px 20px;
+      background: #fff;
+      text-align: center;
+      font-size: 13px;
+    }
+    .empty svg { width: 34px; height: 34px; stroke: #94a3b8; fill: none; stroke-width: 1.5; }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 14px; }
+      .subtitle { display: none; }
+      .container { margin: 16px auto 32px; padding: 0 12px; }
+      .card .section { padding: 14px; }
+      .meta { margin-left: 0 !important; width: 100%; }
+      .cfg-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -160,8 +377,12 @@
     <div class="header-inner">
       <div class="logo"></div>
       <div>
-        <div class="title">CSS Sprite 拼接工具</div>
-        <div class="subtitle">拖拽或选择图片，按文件名自动排序后横向拼接并导出 PNG</div>
+        <div class="title" data-i18n="title">CSS Sprite 拼接工具</div>
+        <div class="subtitle" data-i18n="subtitle">拖拽或选择图片，按文件名自动排序后横向拼接并导出 PNG</div>
+      </div>
+      <div class="lang-switch" role="group" data-i18n-aria="langSwitchAria" aria-label="切换语言">
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
   </header>
@@ -169,39 +390,45 @@
   <main class="container">
     <section class="card">
       <div class="section">
-        <h2>上传图片</h2>
-        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="点击或拖拽上传图片">
+        <h2 data-i18n="uploadHeading">上传图片</h2>
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" data-i18n-aria="dropzoneAria" aria-label="点击或拖拽上传图片">
           <div>
-            <strong>点击或拖拽图片到此上传</strong>
-            <p class="muted">将自动按文件名 A → Z 排序，仅支持同尺寸图片。</p>
+            <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16.5v1.25A2.25 2.25 0 0 0 6.25 20h11.5A2.25 2.25 0 0 0 20 17.75V16.5" />
+            </svg>
+            <strong data-i18n="dropzoneTitle">点击或拖拽图片到此上传</strong>
+            <p class="muted" data-i18n="dropzoneHint">将自动按文件名 A → Z 排序，仅支持同尺寸图片。</p>
             <input id="fileInput" type="file" accept="image/*" multiple hidden>
           </div>
         </div>
       </div>
       <div class="section">
-        <h2>已选择文件（按文件名排序）</h2>
+        <div class="section-head">
+          <h2 data-i18n="selectedFilesHeading">已选择文件（按文件名排序）</h2>
+          <span id="fileCountBadge" class="badge" style="display:none;"></span>
+        </div>
+        <div id="fileListEmpty" class="file-empty" data-i18n="fileListEmpty">尚未选择文件</div>
         <ul id="fileList" class="filelist"></ul>
         <div id="errorMsg" class="muted error" role="alert" style="display:none;"></div>
       </div>
       <div class="section">
-        <h2>预览与导出</h2>
-        <div class="actions" style="margin-bottom: 10px;">
-          <button id="composeBtn" class="btn">重新拼接</button>
-          <button id="downloadBtn" class="btn primary" disabled>下载 PNG</button>
-          <button id="downloadStreamBtn" class="btn" disabled>无画布导出 PNG（横排不换行）</button>
-          <button id="clearBtn" class="btn ghost">清空</button>
+        <h2 data-i18n="previewExportHeading">预览与导出</h2>
+        <div class="actions" style="margin-bottom: 12px;">
+          <button id="composeBtn" class="btn" disabled data-i18n="composeBtn">重新拼接</button>
+          <button id="downloadBtn" class="btn primary" disabled data-i18n="downloadBtn">下载 PNG</button>
+          <button id="downloadStreamBtn" class="btn" disabled data-i18n="downloadStreamBtn">无画布导出 PNG（横排不换行）</button>
+          <button id="clearBtn" class="btn ghost" disabled data-i18n="clearBtn">清空</button>
           <div class="meta" id="meta" style="margin-left:auto;">未选择图片</div>
         </div>
         <div class="canvas-wrap">
           <div id="canvasEmpty" class="empty">
-            <div>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z"/>
-                <path d="M3.75 14.25l4.5-4.5a1.5 1.5 0 0 1 2.121 0l6.879 6.879"/>
-                <path d="M15.75 12.75l2.25-2.25"/>
-                <circle cx="9.75" cy="8.25" r="1.25"/>
-              </svg>
-            </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z"/>
+              <path d="M3.75 14.25l4.5-4.5a1.5 1.5 0 0 1 2.121 0l6.879 6.879"/>
+              <path d="M15.75 12.75l2.25-2.25"/>
+              <circle cx="9.75" cy="8.25" r="1.25"/>
+            </svg>
+            <span data-i18n="canvasEmptyHint">上传图片后将在此显示横向拼接后的精灵图</span>
           </div>
           <canvas id="canvas" class="canvas" style="display:none;"></canvas>
         </div>
@@ -209,44 +436,58 @@
     </section>
     <section class="card">
       <div class="section">
-        <h2>帧动画预览（Vue3）与配置</h2>
+        <h2 data-i18n="vuePreviewHeading">帧动画预览（Vue3）与配置</h2>
         <div id="vueApp" v-cloak>
           <div class="vue-preview">
             <div class="preview-box">
-              <div class="muted" style="margin-bottom:8px;">预览</div>
-              <div v-if="!cfg.url" class="empty">
-                <div>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z"/>
-                    <path d="M3.75 14.25l4.5-4.5a1.5 1.5 0 0 1 2.121 0l6.879 6.879"/>
-                    <path d="M15.75 12.75l2.25-2.25"/>
-                    <circle cx="9.75" cy="8.25" r="1.25"/>
-                  </svg>
+              <div class="preview-toolbar">
+                <span class="muted">{{ t('previewLabel') }}</span>
+                <div class="preview-controls">
+                  <button
+                    v-if="cfg.url"
+                    type="button"
+                    class="btn sm"
+                    @click="cfg.pause = !cfg.pause"
+                  >{{ cfg.pause ? t('resumeBtn') : t('pauseBtn') }}</button>
+                  <div class="bg-switch" role="group" :aria-label="t('previewBgAria')">
+                    <button type="button" class="bg-btn" :class="{ active: previewBg === 'checker' }" @click="previewBg = 'checker'">{{ t('bgChecker') }}</button>
+                    <button type="button" class="bg-btn" :class="{ active: previewBg === 'light' }" @click="previewBg = 'light'">{{ t('bgLight') }}</button>
+                    <button type="button" class="bg-btn" :class="{ active: previewBg === 'dark' }" @click="previewBg = 'dark'">{{ t('bgDark') }}</button>
+                  </div>
                 </div>
               </div>
-              <v-anim-frame v-else
-                v-bind="cfg"
-                :key="compKey"
-                @animiteration="onIter"
-                @animend="onEnd"
-              />
+              <div v-if="!cfg.url" class="empty">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z"/>
+                  <path d="M3.75 14.25l4.5-4.5a1.5 1.5 0 0 1 2.121 0l6.879 6.879"/>
+                  <path d="M15.75 12.75l2.25-2.25"/>
+                  <circle cx="9.75" cy="8.25" r="1.25"/>
+                </svg>
+                <span>{{ t('animEmptyHint') }}</span>
+              </div>
+              <div v-else class="preview-stage" :class="'bg-' + previewBg">
+                <v-anim-frame
+                  v-bind="cfg"
+                  :key="compKey"
+                  @animiteration="onIter"
+                  @animend="onEnd"
+                />
+              </div>
 
-              <v-anim-frame url="" width="100" height="100" count="10" duration="0.5" loop="infinite" reverse="false" pause="false" unit="px" pointerEvents="auto" @animiteration="" @animend="" />
-
-              <div class="muted" style="margin-top:8px;">{{ statusText }}</div>
+              <div class="muted" style="margin-top:10px;">{{ statusText }}</div>
             </div>
             <div class="preview-box">
-              <div class="muted" style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                <span>组件配置</span>
-                <div style="display:flex; gap:8px;">
-                  <button class="btn" @click="copyCode">复制 Vue 代码</button>
-                  <button class="btn" @click="copyMpxCode">复制 MPX 代码</button>
+              <div class="preview-toolbar">
+                <span class="muted">{{ t('componentSettings') }}</span>
+                <div class="preview-controls">
+                  <button type="button" class="btn" :class="{ copied: copiedMode === 'vue' }" @click="copyCode">{{ copiedMode === 'vue' ? t('copiedBtn') : t('copyVueBtn') }}</button>
+                  <button type="button" class="btn" :class="{ copied: copiedMode === 'mpx' }" @click="copyMpxCode">{{ copiedMode === 'mpx' ? t('copiedBtn') : t('copyMpxBtn') }}</button>
                 </div>
               </div>
               <div class="cfg-grid">
                 <div class="cfg-row">
                   <label>url</label>
-                  <input v-model="cfg.url" placeholder="sprite 图片地址或 Blob URL" />
+                  <input v-model="cfg.url" :placeholder="t('urlPlaceholder')" />
                 </div>
                 <div class="cfg-row">
                   <label>width</label>
@@ -261,12 +502,12 @@
                   <input v-model.number="cfg.count" type="number" min="0" />
                 </div>
                 <div class="cfg-row">
-                  <label>duration (秒/帧)</label>
+                  <label>{{ t('durationLabel') }}</label>
                   <input v-model.number="cfg.duration" type="number" step="0.01" min="0" />
                 </div>
                 <div class="cfg-row">
                   <label>loop</label>
-                  <input v-model="cfg.loop" placeholder="infinite 或 数字" />
+                  <input v-model="cfg.loop" :placeholder="t('loopPlaceholder')" />
                 </div>
                 <div class="cfg-row">
                   <label>reverse</label>
@@ -285,10 +526,9 @@
                 <div class="cfg-row">
                   <label>unit</label>
                   <select v-model="cfg.unit">
-                    <option value="vw">vw</option>
                     <option value="px">px</option>
                     <option value="vmin">vmin</option>
-                    <option value="rpx">rpx(近似)</option>
+                    <option value="rpx">{{ t('rpxApprox') }}</option>
                   </select>
                 </div>
                 <div class="cfg-row">
@@ -308,10 +548,208 @@
 
   <script>
     (function () {
+      const STORAGE_KEY = 'sprite_combine_lang';
+      const MESSAGES = {
+        zh: {
+          title: 'CSS Sprite 拼接工具',
+          subtitle: '拖拽或选择图片，按文件名自动排序后横向拼接并导出 PNG',
+          langSwitchAria: '切换语言',
+          uploadHeading: '上传图片',
+          dropzoneAria: '点击或拖拽上传图片',
+          dropzoneTitle: '点击或拖拽图片到此上传',
+          dropzoneHint: '将自动按文件名 A → Z 排序，仅支持同尺寸图片。',
+          selectedFilesHeading: '已选择文件（按文件名排序）',
+          fileListEmpty: '尚未选择文件',
+          fileCount: '{count} 个文件',
+          previewExportHeading: '预览与导出',
+          composeBtn: '重新拼接',
+          downloadBtn: '下载 PNG',
+          downloadStreamBtn: '无画布导出 PNG（横排不换行）',
+          downloadStreamUnsupportedTitle: '当前浏览器不支持 CompressionStream',
+          clearBtn: '清空',
+          canvasEmptyHint: '上传图片后将在此显示横向拼接后的精灵图',
+          metaEmpty: '未选择图片',
+          metaCopiedVue: '已复制 Vue 代码到剪贴板',
+          metaCopiedMpx: '已复制 MPX 代码到剪贴板',
+          metaStats: '{count} 张图片 • 单图 {w}×{h} • 拼接后 {totalW}×{h}',
+          metaGeneratingPreview: ' • 正在生成预览…',
+          metaPreviewUpdated: ' • 预览已更新',
+          errNoImages: '未检测到图片文件',
+          errLoadImage: '图片加载失败',
+          errLoadFiles: '图片加载过程中出现错误',
+          errInconsistentSize: '检测到不同尺寸的图片：{name} 为 {gotW}×{gotH}，与首张图片 {expW}×{expH} 不一致',
+          errNoCompressionStream: '当前浏览器不支持 CompressionStream，无法无画布导出 PNG。请使用支持该特性的浏览器或改用普通导出。',
+          errStreamExportFailed: '无画布导出失败：{msg}',
+          vuePreviewHeading: '帧动画预览（Vue3）与配置',
+          previewLabel: '预览',
+          pauseBtn: '暂停',
+          resumeBtn: '继续',
+          previewBgAria: '预览背景',
+          bgChecker: '棋盘格',
+          bgLight: '浅色',
+          bgDark: '深色',
+          animEmptyHint: '上传图片后将在此实时预览帧动画效果',
+          componentSettings: '组件配置',
+          copyVueBtn: '复制 Vue 代码',
+          copyMpxBtn: '复制 MPX 代码',
+          copiedBtn: '✓ 已复制',
+          urlPlaceholder: 'sprite 图片地址或 Blob URL',
+          durationLabel: 'duration (秒)',
+          loopPlaceholder: 'infinite 或 数字',
+          rpxApprox: 'rpx(近似)',
+          statusWaiting: '等待生成精灵图…',
+          statusUpdated: '预览已更新：{width}×{height}，{count} 帧',
+        },
+        en: {
+          title: 'CSS Sprite Combiner',
+          subtitle: 'Drag and drop or select images to sort by filename, stitch horizontally, and export as PNG',
+          langSwitchAria: 'Switch language',
+          uploadHeading: 'Upload Images',
+          dropzoneAria: 'Click or drag and drop images to upload',
+          dropzoneTitle: 'Click or drag and drop images here',
+          dropzoneHint: 'Files are sorted naturally (A → Z). All images must have the same dimensions.',
+          selectedFilesHeading: 'Selected Files (Sorted by Name)',
+          fileListEmpty: 'No files selected yet',
+          fileCount: '{count} {fileUnit}',
+          previewExportHeading: 'Preview & Export',
+          composeBtn: 'Re-stitch',
+          downloadBtn: 'Download PNG',
+          downloadStreamBtn: 'Streaming Export PNG (No Canvas)',
+          downloadStreamUnsupportedTitle: 'Your browser does not support CompressionStream',
+          clearBtn: 'Clear',
+          canvasEmptyHint: 'Upload images to preview the stitched sprite sheet here',
+          metaEmpty: 'No images selected',
+          metaCopiedVue: 'Copied Vue code to clipboard',
+          metaCopiedMpx: 'Copied MPX code to clipboard',
+          metaStats: '{count} {imageUnit} • Frame {w}×{h} • Sprite {totalW}×{h}',
+          metaGeneratingPreview: ' • Generating preview…',
+          metaPreviewUpdated: ' • Preview updated',
+          errNoImages: 'No image files detected',
+          errLoadImage: 'Failed to load image',
+          errLoadFiles: 'An error occurred while loading images',
+          errInconsistentSize: 'Dimension mismatch: "{name}" is {gotW}×{gotH}, expected {expW}×{expH} to match the first frame.',
+          errNoCompressionStream: 'Your browser does not support CompressionStream for streaming PNG export. Please use a supported browser or the standard Download PNG button.',
+          errStreamExportFailed: 'Streaming export failed: {msg}',
+          vuePreviewHeading: 'Frame Animation Preview (Vue 3) & Settings',
+          previewLabel: 'Preview',
+          pauseBtn: 'Pause',
+          resumeBtn: 'Resume',
+          previewBgAria: 'Preview background',
+          bgChecker: 'Checker',
+          bgLight: 'Light',
+          bgDark: 'Dark',
+          animEmptyHint: 'Upload images to preview the frame animation here',
+          componentSettings: 'Component Settings',
+          copyVueBtn: 'Copy Vue Code',
+          copyMpxBtn: 'Copy MPX Code',
+          copiedBtn: '✓ Copied',
+          urlPlaceholder: 'Sprite image URL or Blob URL',
+          durationLabel: 'duration (s)',
+          loopPlaceholder: 'infinite or number',
+          rpxApprox: 'rpx (approx.)',
+          statusWaiting: 'Waiting for sprite sheet…',
+          statusUpdated: 'Preview updated: {width}×{height}, {count} {frameUnit}',
+        },
+      };
+
+      function detectSystemLang() {
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || 'en'];
+        for (const l of langs) {
+          if (!l) continue;
+          const lower = String(l).toLowerCase();
+          if (lower.startsWith('zh')) return 'zh';
+          if (lower.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function getSavedLang() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'zh' || saved === 'en') return saved;
+        } catch (_) {}
+        return null;
+      }
+
+      let currentLang = getSavedLang() || detectSystemLang();
+      const listeners = new Set();
+
+      function t(key, params) {
+        const dict = MESSAGES[currentLang] || MESSAGES.en;
+        let str = dict[key] != null ? dict[key] : (MESSAGES.en[key] || key);
+        if (params) {
+          Object.keys(params).forEach((k) => {
+            str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(params[k]));
+          });
+        }
+        return str;
+      }
+
+      function applyStaticTranslations() {
+        document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+        document.title = t('title');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-aria');
+          if (key) el.setAttribute('aria-label', t(key));
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang') === currentLang;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+      }
+
+      function setLang(lang, persist = true) {
+        if (lang !== 'zh' && lang !== 'en') return;
+        currentLang = lang;
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+        }
+        applyStaticTranslations();
+        listeners.forEach((fn) => {
+          try { fn(currentLang); } catch (_) {}
+        });
+      }
+
+      window.__i18n = {
+        getLang: () => currentLang,
+        setLang,
+        t,
+        onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
+      };
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setLang(btn.getAttribute('data-lang'), true);
+        });
+      });
+
+      window.addEventListener('languagechange', () => {
+        if (!getSavedLang()) {
+          setLang(detectSystemLang(), false);
+        }
+      });
+
+      applyStaticTranslations();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const i18n = window.__i18n;
       const dropzone = document.getElementById('dropzone');
       // const chooseBtn = document.getElementById('chooseBtn');
       const fileInput = document.getElementById('fileInput');
       const fileListEl = document.getElementById('fileList');
+      const fileListEmptyEl = document.getElementById('fileListEmpty');
+      const fileCountBadgeEl = document.getElementById('fileCountBadge');
+      const canvasEmptyEl = document.getElementById('canvasEmpty');
       const errorMsgEl = document.getElementById('errorMsg');
       const composeBtn = document.getElementById('composeBtn');
       const downloadBtn = document.getElementById('downloadBtn');
@@ -320,6 +758,68 @@
       const metaEl = document.getElementById('meta');
       const canvas = document.getElementById('canvas');
       const ctx = canvas.getContext('2d');
+
+      let metaState = { type: 'empty' };
+      let errorState = null;
+
+      function renderMeta() {
+        if (metaState.type === 'empty') {
+          metaEl.textContent = i18n.t('metaEmpty');
+        } else if (metaState.type === 'copiedVue') {
+          metaEl.textContent = i18n.t('metaCopiedVue');
+        } else if (metaState.type === 'copiedMpx') {
+          metaEl.textContent = i18n.t('metaCopiedMpx');
+        } else if (metaState.type === 'stats' || metaState.type === 'statsGenerating' || metaState.type === 'statsUpdated') {
+          const { count, w, h } = metaState;
+          let text = i18n.t('metaStats', {
+            count,
+            imageUnit: count === 1 ? 'image' : 'images',
+            w,
+            h,
+            totalW: w * count,
+          });
+          if (metaState.type === 'statsGenerating') text += i18n.t('metaGeneratingPreview');
+          if (metaState.type === 'statsUpdated') text += i18n.t('metaPreviewUpdated');
+          metaEl.textContent = text;
+        }
+      }
+
+      function renderError() {
+        if (!errorState) {
+          errorMsgEl.textContent = '';
+          errorMsgEl.style.display = 'none';
+          return;
+        }
+        errorMsgEl.textContent = i18n.t(errorState.key, errorState.params);
+        errorMsgEl.style.display = 'block';
+      }
+
+      function updateStreamBtnTitle() {
+        if (downloadStreamBtn && !window.CompressionStream) {
+          downloadStreamBtn.title = i18n.t('downloadStreamUnsupportedTitle');
+        }
+      }
+
+      function renderFileCount() {
+        if (!fileCountBadgeEl) return;
+        if (items.length > 0) {
+          fileCountBadgeEl.textContent = i18n.t('fileCount', {
+            count: items.length,
+            fileUnit: items.length === 1 ? 'file' : 'files',
+          });
+          fileCountBadgeEl.style.display = 'inline-flex';
+        } else {
+          fileCountBadgeEl.textContent = '';
+          fileCountBadgeEl.style.display = 'none';
+        }
+      }
+
+      i18n.onChange(() => {
+        renderMeta();
+        renderError();
+        renderFileCount();
+        updateStreamBtnTitle();
+      });
       // 提供复制代码功能给 Vue 区域调用（支持 Vue/MPX 两种代码）
       window.__copySpriteCode = async function (cfg, mode) {
         const targetMode = mode === 'mpx' ? 'mpx' : 'vue';
@@ -365,12 +865,14 @@
         }
         try {
           await navigator.clipboard.writeText(code);
-          metaEl.textContent = targetMode === 'mpx' ? '已复制 MPX 代码到剪贴板' : '已复制 Vue 代码到剪贴板';
+          metaState = { type: targetMode === 'mpx' ? 'copiedMpx' : 'copiedVue' };
+          renderMeta();
         } catch (e) {
           console.warn('clipboard failed, fallback', e);
           const ta = document.createElement('textarea');
           ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-          metaEl.textContent = targetMode === 'mpx' ? '已复制 MPX 代码到剪贴板' : '已复制 Vue 代码到剪贴板';
+          metaState = { type: targetMode === 'mpx' ? 'copiedMpx' : 'copiedVue' };
+          renderMeta();
         }
       }
 
@@ -380,27 +882,37 @@
       function resetState() {
         items.forEach(i => URL.revokeObjectURL(i.url));
         items = [];
+        fileInput.value = '';
         fileListEl.innerHTML = '';
-        errorMsgEl.style.display = 'none';
-        errorMsgEl.textContent = '';
-        metaEl.textContent = '未选择图片';
+        if (fileListEmptyEl) fileListEmptyEl.style.display = '';
+        renderFileCount();
+        clearError();
+        metaState = { type: 'empty' };
+        renderMeta();
+        composeBtn.disabled = true;
         downloadBtn.disabled = true;
+        clearBtn.disabled = true;
         if (downloadStreamBtn) downloadStreamBtn.disabled = true;
         clearCanvas();
+        if (canvasEmptyEl) canvasEmptyEl.style.display = '';
+        canvas.style.display = 'none';
+        if (window.__VueSprite && typeof window.__VueSprite.resetSprite === 'function') {
+          window.__VueSprite.resetSprite();
+        }
       }
 
       function clearCanvas() {
         canvas.width = 0; canvas.height = 0; // visually clears and resets state
       }
 
-      function setError(msg) {
-        errorMsgEl.textContent = msg;
-        errorMsgEl.style.display = 'block';
+      function setError(key, params) {
+        errorState = { key, params };
+        renderError();
       }
 
       function clearError() {
-        errorMsgEl.textContent = '';
-        errorMsgEl.style.display = 'none';
+        errorState = null;
+        renderError();
       }
 
       function naturalSortByName(a, b) {
@@ -409,11 +921,16 @@
 
       function updateFileList() {
         fileListEl.innerHTML = '';
+        if (fileListEmptyEl) fileListEmptyEl.style.display = items.length ? 'none' : '';
+        renderFileCount();
         items.forEach((it, idx) => {
           const li = document.createElement('li');
           li.className = 'fileitem';
           li.title = it.name;
-          li.innerHTML = '<strong>' + (idx + 1) + '.</strong> ' + it.name;
+          const strong = document.createElement('strong');
+          strong.textContent = (idx + 1) + '.';
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(it.name));
           fileListEl.appendChild(li);
         });
       }
@@ -423,7 +940,7 @@
           const img = new Image();
           // Use object URL for local files; no CORS needed
           img.onload = () => resolve(img);
-          img.onerror = () => reject(new Error('图片加载失败'));
+          img.onerror = () => reject(new Error(i18n.t('errLoadImage')));
           img.src = url;
         });
       }
@@ -486,7 +1003,7 @@
       // 逐行拼接并流式压缩为 PNG（横向不换行），返回 Blob
       async function createSpritePNGBlobStreamHorizontal() {
         if (!window.CompressionStream) {
-          setError('当前浏览器不支持 CompressionStream，无法无画布导出 PNG。请使用支持该特性的浏览器或改用普通导出。');
+          setError('errNoCompressionStream');
           throw new Error('CompressionStream not supported');
         }
         clearError();
@@ -611,7 +1128,7 @@
         // Filter images and sort by filename
         const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
         if (files.length === 0) {
-          setError('未检测到图片文件');
+          setError('errNoImages');
           return;
         }
         files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
@@ -622,7 +1139,7 @@
           const img = await loadImageFromURL(url);
           return { name: file.name, file, url, img };
         })).catch((err) => {
-          setError('图片加载过程中出现错误');
+          setError('errLoadFiles');
           return null;
         });
         if (!loaded) return;
@@ -630,27 +1147,38 @@
         // Dimension check
         const w = loaded[0].img.naturalWidth;
         const h = loaded[0].img.naturalHeight;
-        const inconsistent = loaded.some(i => i.img.naturalWidth !== w || i.img.naturalHeight !== h);
-        if (inconsistent) {
+        const mismatch = loaded.find(i => i.img.naturalWidth !== w || i.img.naturalHeight !== h);
+        if (mismatch) {
           loaded.forEach(i => URL.revokeObjectURL(i.url));
-          setError('检测到不同尺寸的图片，请确保所有图片宽高一致');
+          setError('errInconsistentSize', {
+            name: mismatch.name,
+            gotW: mismatch.img.naturalWidth,
+            gotH: mismatch.img.naturalHeight,
+            expW: w,
+            expH: h,
+          });
           return;
         }
 
         items = loaded.sort(naturalSortByName);
         updateFileList();
-        metaEl.textContent = items.length + ' 张图片 • 单图 ' + w + '×' + h + ' • 拼接后 ' + (w * items.length) + '×' + h;
-        if (downloadStreamBtn) downloadStreamBtn.disabled = false;
+        metaState = { type: 'stats', count: items.length, w, h };
+        renderMeta();
+        composeBtn.disabled = false;
+        clearBtn.disabled = false;
+        if (downloadStreamBtn && window.CompressionStream) downloadStreamBtn.disabled = false;
         await compose();
 
         // 自动生成预览并同步到 Vue 组件
         try {
-          metaEl.textContent += ' • 正在生成预览…';
+          metaState = { type: 'statsGenerating', count: items.length, w, h };
+          renderMeta();
           const url = await buildPreviewBlobURL();
           if (window.__VueSprite && typeof window.__VueSprite.setSprite === 'function') {
             window.__VueSprite.setSprite({ url, width: w, height: h, count: items.length });
           }
-          metaEl.textContent = items.length + ' 张图片 • 单图 ' + w + '×' + h + ' • 拼接后 ' + (w * items.length) + '×' + h + ' • 预览已更新';
+          metaState = { type: 'statsUpdated', count: items.length, w, h };
+          renderMeta();
         } catch (e) {
           console.warn('生成预览失败:', e);
         }
@@ -746,7 +1274,7 @@
         // 兼容性禁用
         if (!window.CompressionStream) {
           downloadStreamBtn.disabled = true;
-          downloadStreamBtn.title = '当前浏览器不支持 CompressionStream';
+          updateStreamBtnTitle();
         }
         downloadStreamBtn.addEventListener('click', () => {
           createSpritePNGBlobStreamHorizontal()
@@ -756,7 +1284,7 @@
               a.href = url; a.download = 'sprite.png'; document.body.appendChild(a); a.click(); a.remove();
               setTimeout(() => URL.revokeObjectURL(url), 0);
             })
-            .catch(err => setError('无画布导出失败：' + (err && err.message || err)));
+            .catch(err => setError('errStreamExportFailed', { msg: (err && err.message) || err }));
         });
       }
       clearBtn.addEventListener('click', () => resetState());
@@ -794,19 +1322,40 @@
       const app = createApp({
         components: { VAnimFrame },
         setup() {
+          const i18n = window.__i18n
+          const lang = ref(i18n.getLang())
+          i18n.onChange((nextLang) => { lang.value = nextLang })
+          const t = (key, params) => {
+            void lang.value
+            return i18n.t(key, params)
+          }
+
           const cfg = ref({
             reverse: false,
-            unit: 'vw',
+            unit: 'px',
             pause: false,
             url: '',
             count: 0,
             width: 0,
             height: 0,
-            duration: 0.5,
+            duration: 1,
             loop: 'infinite',
             pointerEvents: 'auto',
           })
-          const statusText = ref('等待生成精灵图…')
+          const previewBg = ref('checker')
+          const copiedMode = ref('')
+          let copiedTimer = null
+          const spriteMeta = ref(null)
+          const statusText = computed(() => {
+            if (!spriteMeta.value) return t('statusWaiting')
+            const { width, height, count } = spriteMeta.value
+            return t('statusUpdated', {
+              width,
+              height,
+              count,
+              frameUnit: count === 1 ? 'frame' : 'frames',
+            })
+          })
           const compKey = computed(() => [
             cfg.value.url, cfg.value.width, cfg.value.height, cfg.value.count,
             cfg.value.duration, cfg.value.loop, cfg.value.reverse, cfg.value.pause
@@ -822,20 +1371,44 @@
             cfg.value.width = width
             cfg.value.height = height
             cfg.value.count = count
-            statusText.value = `预览已更新：${width}×${height}，${count} 帧`
+            cfg.value.pause = false
+            spriteMeta.value = { width, height, count }
+          }
+          function resetSprite() {
+            if (lastBlobUrl && lastBlobUrl.startsWith('blob:')) {
+              try { URL.revokeObjectURL(lastBlobUrl) } catch (e) {}
+            }
+            lastBlobUrl = ''
+            cfg.value.url = ''
+            cfg.value.width = 0
+            cfg.value.height = 0
+            cfg.value.count = 0
+            cfg.value.pause = false
+            spriteMeta.value = null
+          }
+          function flashCopied(mode) {
+            copiedMode.value = mode
+            if (copiedTimer) clearTimeout(copiedTimer)
+            copiedTimer = setTimeout(() => { copiedMode.value = '' }, 1800)
           }
           function onIter(e) {}
           function onEnd(e) {}
 
           async function copyCode() {
-            if (window.__copySpriteCode) await window.__copySpriteCode({ ...cfg.value, url: '' })
+            if (window.__copySpriteCode) {
+              await window.__copySpriteCode({ ...cfg.value, url: '' }, 'vue')
+              flashCopied('vue')
+            }
           }
           async function copyMpxCode() {
-            if (window.__copySpriteCode) await window.__copySpriteCode({ ...cfg.value }, 'mpx')
+            if (window.__copySpriteCode) {
+              await window.__copySpriteCode({ ...cfg.value }, 'mpx')
+              flashCopied('mpx')
+            }
           }
 
-          window.__VueSprite = { setSprite }
-          return { cfg, statusText, onIter, onEnd, compKey, copyCode, copyMpxCode }
+          window.__VueSprite = { setSprite, resetSprite }
+          return { cfg, previewBg, copiedMode, statusText, onIter, onEnd, compKey, copyCode, copyMpxCode, t }
         }
       })
       app.component('v-anim-frame', VAnimFrame)
