@@ -1,6 +1,6 @@
-# tools_css_sprite_combine
+# CSS Sprite Combine
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Open the online tool](https://linking2014.github.io/css-sprite-combine/)
 
 Combine a sequence of images into a single horizontal CSS sprite sheet. Preview the frame animation in your browser and copy ready-to-use component code for Vue 3 or WeChat Mini Programs (MPX).
 
@@ -178,7 +178,7 @@ The component displays a viewport the size of one frame. During forward playback
 ## Project structure
 
 ```text
-tools_css_sprite_combine/
+css-sprite-combine/
 ├── index.html                # Main tool (single-file, zero-build, GitHub Pages entry point)
 ├── css_sprite_combine.html   # Redirect for older links
 └── v-anim-frame-2/

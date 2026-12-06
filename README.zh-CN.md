@@ -1,6 +1,6 @@
-# tools_css_sprite_combine
+# CSS Sprite Combine
 
-[English](README.md)
+[English](README.md) · [打开在线工具](https://linking2014.github.io/css-sprite-combine/)
 
 将多张序列帧图片横向拼接为 CSS 精灵图（Sprite Sheet），并生成对应的帧动画组件代码。内置 **Vue 3** 与 **微信小程序（MPX）** 两套动画组件，可在浏览器中实时预览动画效果。
 
@@ -16,7 +16,7 @@
 ## 项目结构
 
 ```
-tools_css_sprite_combine/
+css-sprite-combine/
 ├── index.html                # 主工具（单文件，零构建，GitHub Pages 默认入口）
 ├── css_sprite_combine.html   # 兼容旧链接，自动跳转到首页
 └── v-anim-frame-2/
